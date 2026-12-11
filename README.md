@@ -4,25 +4,23 @@
 
 ## Introduction
 
-Accurate building footprint extraction from high-resolution remote sensing imagery is essential for urban mapping and geospatial analysis. Although the Segment Anything Model (SAM) demonstrates strong segmentation capabilities, its pixel-wise masks do not explicitly represent the corners and edges that characterize building geometry.
-
-To address this limitation, SAM2Poly is proposed as a parameter-efficient framework for polygonal building segmentation that preserves the original architecture and pretrained weights of SAM.
+Building segmentation aims to delineate the spatial extent of buildings in remote sensing imagery and provides essential information for urban mapping and geospatial analysis. Advances in deep learning have substantially improved the identification of building regions, with many methods producing pixel-wise segmentation masks. In high-resolution imagery, however, accurate building segmentation also requires preserving boundary details and characteristic shape structures, particularly the edges and corners of individual buildings. Pixel-wise masks describe building coverage but do not explicitly encode these geometric relationships.
 
 ## Overview
 
-SAM2Poly introduces a Contour Relation Modeling (CRM) module that utilizes initial building contours as geometric priors and integrates multi-scale visual features from frozen SAM with contour-level geometric information.
+We propose SAM2Poly, a parameter-efficient framework that learns polygon geometry from the pretrained visual representations of frozen SAM. Its Contour Relation Modeling (CRM) module uses initial building contours as geometric priors and integrates local structural relationships and global contour dependencies to guide point positioning and corner identification.
 
-By modeling local structural relationships and global contour dependencies, CRM progressively refines contour point positions and identifies building corners, generating geometrically accurate and structurally consistent building polygons.
+When initialized directly from frozen SAM predictions, only CRM, with 3.17 million trainable parameters, requires training, and the features extracted for mask generation are reused for refinement. CRM can also refine polygons supplied by existing extraction methods.
 
-The framework supports both contour initialization from frozen SAM predictions and polygon refinement based on existing building extraction methods.
+Experiments on Inria, WHU, and four SpaceNet cities show improvements in polygon geometry under both initialization settings. Additional evaluations of corner accuracy, computational cost, and cross-city transfer demonstrate the effectiveness of the proposed refinement framework.
 
-## Highlights
+## Main Contributions
 
-- Parameter-efficient polygonal building segmentation with frozen SAM.
-- Contour Relation Modeling for boundary alignment and corner identification.
-- Integration of local structural relationships and global contour dependencies.
-- Flexible contour initialization and polygon refinement.
-- Evaluation on Inria, WHU, and SpaceNet datasets.
+- We propose SAM2Poly, a parameter-efficient framework that extends the segmentation capabilities of frozen SAM to explicit building polygon geometry without modifying its architecture or pretrained weights.
+
+- We develop a Contour Relation Modeling (CRM) module that associates pretrained visual evidence with evolving contour structure, integrating local structural relationships and global dependencies to guide boundary alignment and corner identification.
+
+- Experiments on Inria, WHU, and SpaceNet demonstrate the effectiveness of CRM under two initialization settings. Additional geometric evaluation, computational analysis, and cross-city transfer experiments characterize its refinement capability and practical trade-offs.
 
 ## Code Availability
 
